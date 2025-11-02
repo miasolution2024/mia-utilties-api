@@ -120,7 +120,7 @@ async function handleQrScanned(context, event) {
     await addIntegrationLog(directusAxios, {
       timestamp: new Date().toISOString(),
       level: "info",
-      message: "QR code expired. Please try again",
+      message: "QR code scaned",
       stack_trace: JSON.stringify(context.state.page_name),
       user_id: null,
       request_string: context.state.requestId,
