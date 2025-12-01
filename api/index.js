@@ -27,6 +27,7 @@ app.get("/", async (req, res) => {
 app.get("/qr-login/:id", async (req, res) => {
   try {
     const requestId = req.params.id;
+    const companyId = req.query.companyId || "";
     const zalo = new ZCA.Zalo();
     const state = {
       cookie: [],
@@ -35,6 +36,7 @@ app.get("/qr-login/:id", async (req, res) => {
       proxy: "",
       page_name: "",
       requestId,
+      companyId
     };
 
     let api = await zalo.loginQR({}, async (qrEvent) => {
@@ -43,7 +45,7 @@ app.get("/qr-login/:id", async (req, res) => {
         addIntegrationLog,
         res,
         state,
-        n8nServerUrl,
+        n8nServerUrl
       };
 
       const dispatch = {
@@ -200,6 +202,7 @@ async function AddOrCreateOmniChannel(context) {
         status: "published",
         page_name: context.state.page_name,
         n8n_zalo_credential_id: credentialId,
+        company_id: context.state.companyId,
         ...channelData,
       });
 

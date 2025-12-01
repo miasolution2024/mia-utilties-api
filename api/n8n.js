@@ -45,7 +45,7 @@ async function addN8nZaloCredential({
   imei,
   userAgent,
   proxy,
-  pageName,
+  pageName
 }) {
   const url = `${n8nServerUrl}/rest/credentials`;
 
